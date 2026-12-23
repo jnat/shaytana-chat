@@ -292,3 +292,13 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://vylccapsibiffwuprngg.supabase.co";
+const SUPABASE_KEY = "ضعي_هنا_المفتاح_القابل_للنشر";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
