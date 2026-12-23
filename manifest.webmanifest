@@ -1,0 +1,10 @@
+{
+  "name": "شات شيطانة",
+  "short_name": "شيطانة",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f4",
+  "theme_color": "#650d27",
+  "lang": "ar",
+  "dir": "rtl"
+}
