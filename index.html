@@ -1,11 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<link rel="manifest" href="manifest.webmanifest">
-  <head>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#650d27">
+<meta name="description" content="شات شيطانة للدردشة والتواصل">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>شات شيطانة</title>
 
 <style>
@@ -36,6 +37,10 @@ header h1 {
 header p {
   margin-bottom: 0;
   color: #f1d9df;
+}
+
+.gold {
+  color: #d4ad65;
 }
 
 .login {
@@ -71,13 +76,9 @@ button:hover {
   background: #851b3b;
 }
 
-.gold {
-  color: #d4ad65;
-}
-
 #chat {
   display: none;
-  max-width: 850px;
+  max-width: 900px;
   margin: 15px auto;
   padding: 12px;
 }
@@ -130,11 +131,14 @@ button:hover {
 
 .send input {
   margin: 0;
+  min-width: 0;
 }
 
 nav {
   display: flex;
   justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 12px;
   background: white;
   padding: 13px 5px;
   margin-top: 15px;
@@ -152,6 +156,20 @@ footer {
   color: #977b84;
   font-size: 12px;
 }
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 23px;
+  }
+
+  #chat {
+    padding: 8px;
+  }
+
+  .messages {
+    height: 55vh;
+  }
+}
 </style>
 </head>
 
@@ -165,7 +183,7 @@ footer {
 <div class="login" id="login">
   <h2>تسجيل الدخول</h2>
   <p>أهلاً بك في شات شيطانة</p>
-  <input id="username" placeholder="اكتبي اسمك">
+  <input id="username" placeholder="اكتبي اسمك" maxlength="25">
   <button onclick="enterChat()">دخول الشات</button>
 </div>
 
@@ -180,6 +198,7 @@ footer {
 
   <div class="chatbox">
     <div class="room-title" id="roomTitle">الغرفة العامة</div>
+
     <div class="messages" id="messages">
       <div class="message">أهلاً وسهلاً بكم في شات شيطانة 🌹</div>
     </div>
@@ -224,15 +243,20 @@ function changeRoom(room) {
   currentRoom = room;
   document.getElementById("roomTitle").textContent = room;
 
-  document.getElementById("messages").innerHTML =
-    '<div class="message">أهلاً بكم في ' + room + ' 🌹</div>';
+  const messages = document.getElementById("messages");
+  messages.innerHTML = "";
+
+  const welcome = document.createElement("div");
+  welcome.className = "message";
+  welcome.textContent = "أهلاً بكم في " + room + " 🌹";
+  messages.appendChild(welcome);
 }
 
 function sendMessage() {
   const input = document.getElementById("messageInput");
-  const text = input.value.trim();
+  const messageText = input.value.trim();
 
-  if (!text) return;
+  if (!messageText) return;
 
   const message = document.createElement("div");
   message.className = "message";
@@ -241,13 +265,28 @@ function sendMessage() {
   name.textContent = currentUser + ": ";
 
   message.appendChild(name);
-  message.appendChild(document.createTextNode(text));
-
-  document.getElementById("messages").appendChild(message);
-  input.value = "";
+  message.appendChild(document.createTextNode(messageText));
 
   const box = document.getElementById("messages");
+  box.appendChild(message);
+
+  input.value = "";
   box.scrollTop = box.scrollHeight;
+}
+
+document.getElementById("messageInput").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(function(error) {
+        console.log("Service Worker error:", error);
+      });
+  });
 }
 </script>
 
